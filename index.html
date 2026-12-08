@@ -166,10 +166,10 @@ footer .px{color:var(--chalk);font-size:15px}
       <div>
         <h1>You run the <span>worst team</span> in the league.</h1>
         <p class="lede">The Cinderton Clinkers went 1–13 last season. Now the fans own the franchise, and every episode ends with a choice: A, B or C. You draft the players, make the trades and call the plays. The most-voted comment decides what happens next, all the way to the title. Or not.</p>
-        <p class="px" style="color:var(--mint);font-size:14px">New episode Mon · Wed · Fri, 5 PM ET, on Instagram Reels <span class="blink">▮</span></p>
+        <p class="px" style="color:var(--mint);font-size:14px">New episode every day, 5 PM ET, on Instagram Reels <span class="blink">▮</span></p>
       </div>
       <div class="btns">
-        <a class="btn b-gold" id="ctaVote" href="https://www.instagram.com/worsttofirst8bit/">Vote on Episode 1 <small>Instagram</small></a>
+        <a class="btn b-gold" id="ctaVote" href="https://www.instagram.com/worsttofirst8bit/"><span id="ctaLabel">Vote now</span> <small>Instagram</small></a>
         <a class="btn b-brick" href="https://www.instagram.com/worsttofirst8bit/">Follow @worsttofirst8bit <small>→</small></a>
         <a class="btn b-night" href="#shop">The shop <small id="shopTag">Opening soon</small></a>
         <a class="btn b-night" href="#how">How voting works <small>↓</small></a>
@@ -184,7 +184,8 @@ footer .px{color:var(--chalk);font-size:15px}
     <div class="ephead">
       <div>
         <h2 id="epTitle">Ep. 1 · Draft Day</h2>
-        <p style="max-width:62ch">The Clinkers hold the #1 pick in the PGL Draft. Three prospects, one pick. Who do we take?</p>
+        <p class="px" id="lastRes" style="color:var(--mint);font-size:14px;margin:6px 0"></p>
+        <p style="max-width:62ch" id="epIntro"></p>
       </div>
       <div style="text-align:right">
         <div class="px" style="font-size:13px;color:var(--fog)" id="cdLabel">Voting closes in</div>
@@ -195,7 +196,7 @@ footer .px{color:var(--chalk);font-size:15px}
     <div class="vote-cta">
       <div>
         <h3>Comment your letter on the Reel</h3>
-        <p style="margin:4px 0 0">One comment, one letter: A, B or C. One vote per account; if you vote twice, your last comment counts. Coach Pruitt recommends <b>C</b>.</p>
+        <p style="margin:4px 0 0">One comment, one letter: A, B or C. One vote per account; if you vote twice, your last comment counts. <span id="epNote"></span></p>
       </div>
       <a class="btn b-gold" id="ctaVote2" href="https://www.instagram.com/worsttofirst8bit/">Go vote</a>
     </div>
@@ -206,9 +207,9 @@ footer .px{color:var(--chalk);font-size:15px}
   <div class="wrap">
     <h2>How voting works</h2>
     <ol class="steps">
-      <li><h3>Watch</h3><p>A new Reel drops Monday, Wednesday and Friday at 5 PM ET. It ends on a choice: A, B or C on screen.</p></li>
+      <li><h3>Watch</h3><p>A new Reel drops every day at 5 PM ET. It ends on a choice: A, B or C on screen.</p></li>
       <li><h3>Comment</h3><p>Comment just the letter. One vote per account, and your last comment counts.</p></li>
-      <li><h3>24 hours</h3><p>Voting closes 24 hours after the Reel goes up. A tie? The Commissioner flips a pixel coin on screen.</p></li>
+      <li><h3>Next day</h3><p>Voting closes at 3 PM ET the next day. A tie? The Commissioner flips a pixel coin on screen.</p></li>
       <li><h3>Sim</h3><p>The choice goes into an honest game sim with a recorded random seed. The next episode opens with “You chose…” and what happened.</p></li>
     </ol>
     <p class="fair">Fair play: Front Office Pass and Power Vote count 3x, but paid votes can never add up to more than 20% of the total, so the crowd always decides. If nobody votes, the coach's pick goes through.</p>
@@ -224,7 +225,7 @@ footer .px{color:var(--chalk);font-size:15px}
         <p>The old owner sold everything, and the league handed the keys to the fans: <b>The Fan Front Office</b>. That's you.</p>
         <div class="facts">
           <div><b>1–13</b><span>Last season, worst in the PGL</span></div>
-          <div><b>#1</b><span>Pick in the PGL Draft</span></div>
+          <div><b>Delaney</b><span>#1 pick, chosen by you</span></div>
           <div><b>Furnace Field</b><span>41,000 seats, bad grass, cold wind</span></div>
           <div><b>Walt Pruitt</b><span>Head coach, 61, defensive and stubborn</span></div>
         </div>
@@ -240,8 +241,8 @@ footer .px{color:var(--chalk);font-size:15px}
           <thead><tr><th>Pos</th><th>Player</th><th>OVR</th><th style="width:30%"></th></tr></thead>
           <tbody id="roster"></tbody>
         </table>
-        <p style="margin-top:16px;font-size:15px">Biggest holes, and the three ways the #1 pick can go:</p>
-        <div class="needs"><span>QB</span><span>Offensive line</span><span>Cornerback</span></div>
+        <p style="margin-top:16px;font-size:15px">Biggest holes left after the draft:</p>
+        <div class="needs"><span>QB</span><span>Cornerback</span></div>
       </div>
     </div>
   </div>
@@ -277,14 +278,20 @@ footer .px{color:var(--chalk);font-size:15px}
 /* ===== EDIT HERE each episode / when the shop opens ===== */
 const CFG = {
   ig: "https://www.instagram.com/worsttofirst8bit/",
-  episode: { title: "Ep. 1 · Draft Day", reel: "https://www.instagram.com/reel/Dgn690AtQ8v/", closes: "2026-12-07T17:00:00-05:00" }, // reel: paste the Reel link when it's live
+  episode: {
+    title: "Ep. 2 · The Okafor Problem", cta: "Vote on Episode 2",
+    reel: "https://www.instagram.com/reel/DgqdSQIhrcC/", closes: "2026-12-08T15:00:00-05:00",
+    last: "Ep. 1 result: you chose B. LT Mack Delaney is a Clinker.",
+    intro: "Star receiver Marcus “Boom” Okafor wants out. Three offers just hit the desk. Lose your best weapon, or keep a man who wants to leave?",
+    note: "No coach's pick this time. If nobody votes, B goes through."
+  },
   shopOpen: true,                  // true when the Ko-fi shop is live
   kofi: "https://ko-fi.com/worsttofirst8bit"
 };
 const OPTS = [
-  {k:"A", img:"img/card_A.png", t:"QB Cal “Cannon” Whitaker", d:"Tamarack State · 21 · OVR 77. The biggest arm in the class."},
-  {k:"B", img:"img/card_B.png", t:"LT Mack Delaney", d:"Iron Range A&M · 22 · OVR 79. A wall on the left side."},
-  {k:"C", img:"img/card_C.png", t:"CB Rio Santana", d:"Sable Coast · 21 · OVR 78. Fastest man in the draft.", rec:true}
+  {k:"A", img:"img/ep02_A.png", w:258, h:76, t:"Trade him to the Comets", d:"Get a 2nd-round pick now plus a 1st next year. Risk: he faces us twice a season."},
+  {k:"B", img:"img/ep02_B.png", w:258, h:76, t:"Pay him", d:"A huge raise: 12 of our 100 cap points. Risk: he may ask again."},
+  {k:"C", img:"img/ep02_C.png", w:258, h:76, t:"Swap for QB Wes Calloway", d:"Neon City's QB, age 25, OVR 68 (Malone is 64). Risk: no star WR left."}
 ];
 const ROSTER = [
   ["WR","Marcus “Boom” Okafor",76,"Team star. Asked to be traded."],
@@ -292,7 +299,8 @@ const ROSTER = [
   ["K","Nils Ekberg",70,"35 years old, the most reliable man on the team."],
   ["RB","Tito Barrera",66,"Fast, but fumbles."],
   ["QB","Dex Malone",64,"Tired arm, last year of his deal."],
-  ["LT","Earl “Big Earl” Tubbs",63,"Captain of the offense."],
+  ["LT","Mack Delaney",79,"Rookie. The #1 pick, chosen by the fans."],
+  ["LG","Earl “Big Earl” Tubbs",63,"Captain of the offense, moved to guard."],
   ["CB","Benji Albright",53,"Every opponent's favorite target."]
 ];
 const DIVS = [
@@ -317,9 +325,13 @@ const voteUrl = CFG.episode.reel || CFG.ig;
 document.getElementById("ctaVote").href = voteUrl;
 document.getElementById("ctaVote2").href = voteUrl;
 document.getElementById("epTitle").textContent = CFG.episode.title;
+document.getElementById("ctaLabel").textContent = CFG.episode.cta;
+document.getElementById("lastRes").textContent = CFG.episode.last || "";
+document.getElementById("epIntro").textContent = CFG.episode.intro;
+document.getElementById("epNote").textContent = CFG.episode.note || "";
 
 document.getElementById("cards").innerHTML = OPTS.map(o =>
-  `<div class="card">${o.rec ? '<span class="rec">Coach\'s pick</span>' : ''}<img src="${o.img}" alt="Option ${o.k}: ${esc(o.t)} player card" width="248" height="211"><p><b>${o.k} · ${esc(o.t)}</b><br>${esc(o.d)}</p></div>`).join("");
+  `<div class="card">${o.rec ? '<span class="rec">Coach\'s pick</span>' : ''}<img src="${o.img}" alt="Option ${o.k}: ${esc(o.t)}" width="${o.w}" height="${o.h}"><p><b>${o.k} · ${esc(o.t)}</b><br>${esc(o.d)}</p></div>`).join("");
 
 document.getElementById("roster").innerHTML = ROSTER.map(([p,n,o,h]) => {
   const col = o >= 74 ? C.mint : o >= 62 ? C.gold : C.rust;
